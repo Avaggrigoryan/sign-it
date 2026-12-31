@@ -17,6 +17,8 @@ function loadEditor() {
   return editorModule;
 }
 
+const REPO_URL = "https://github.com/Avaggrigoryan/sign-it";
+
 /* ── SVG icon helpers ── */
 const PdfIcon = () => (
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -161,16 +163,17 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-[#F5F9FF]">
 
       {/* ── Header ── */}
-      <header className="flex flex-wrap gap-2 items-center justify-between px-4 sm:px-8 py-4 border-b border-slate-200 sticky top-0 z-10 bg-white/90 backdrop-blur-sm shadow-sm">
+      <header className="flex flex-wrap gap-2 items-center justify-between px-4 sm:px-8 py-2.5 sm:py-4 border-b border-slate-200 sticky top-0 z-10 bg-white/90 backdrop-blur-sm shadow-sm">
         <div className="flex items-center gap-2.5">
           <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-blue-700 shadow-sm">
-            <CheckIcon />
+            <span className="text-white"><CheckIcon /></span>
           </div>
           <span className="font-bold text-slate-900 tracking-tight text-lg">Sign It</span>
         </div>
-        <div className="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
+        <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
           <ShieldIcon />
-          100% local — your files never leave this device
+          <span className="hidden sm:inline">100% local — your files never leave this device</span>
+          <span className="sm:hidden">Files stay on this device</span>
         </div>
       </header>
 
@@ -181,17 +184,22 @@ export default function Home() {
         <div className="flex flex-col items-center gap-3 sm:gap-4 text-center max-w-xl">
           <div className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-blue-200 bg-blue-50 text-blue-700 text-xs font-semibold mb-1 shadow-sm">
             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-            Free &amp; open source · works offline
+            Free &amp; open source · no account needed
           </div>
-          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
+          <h1 className="text-[clamp(1.5rem,8vw,1.875rem)] sm:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
             Sign your PDF
             <span className="text-blue-600"> your way</span>
           </h1>
           <p className="text-slate-500 text-sm sm:text-base leading-relaxed max-w-md">
-            Upload a PDF, then draw, type or upload your signature and initials.
-            Add text, dates, tick marks, images and highlights, fill in forms,
-            rearrange pages, and export — all on your device, with an optional
-            scan look.
+            <span className="sm:hidden">
+              Sign, fill in and rearrange PDFs right on your phone. Free, with no account.
+            </span>
+            <span className="hidden sm:inline">
+              Upload a PDF, then draw, type or upload your signature and initials.
+              Add text, dates, tick marks, images and highlights, fill in forms,
+              rearrange pages, and export — all on your device, with an optional
+              scan look.
+            </span>
           </p>
         </div>
 
@@ -216,10 +224,10 @@ export default function Home() {
                 <span className="text-xs text-blue-800/80 truncate">{resumable.summary}</span>
               </div>
               <div className="flex gap-2 shrink-0">
-                <button onClick={discard} className="rounded-lg px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-white/70">
+                <button onClick={discard} className="tap rounded-lg px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-white/70">
                   Discard
                 </button>
-                <button onClick={resume} className="rounded-lg bg-blue-700 hover:bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-sm">
+                <button onClick={resume} className="tap rounded-lg bg-blue-700 hover:bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-sm">
                   Continue
                 </button>
               </div>
@@ -248,7 +256,7 @@ export default function Home() {
             {!showSigUpload && sigFiles.length === 0 && (
               <button
                 onClick={() => setShowSigUpload(true)}
-                className="sm:hidden text-sm font-semibold text-blue-700 py-2"
+                className="tap sm:hidden text-sm font-semibold text-blue-700 py-2"
               >
                 + Upload signature images (optional)
               </button>
@@ -272,7 +280,7 @@ export default function Home() {
 
           {/* ── File summary strip ── */}
           {(pdfFile || sigFiles.length > 0) && (
-            <div className="flex flex-wrap gap-4 px-4 py-3.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-500 shadow-sm">
+            <div className="hidden sm:flex flex-wrap gap-4 px-4 py-3.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-500 shadow-sm">
               {pdfFile && (
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0" />
@@ -293,7 +301,7 @@ export default function Home() {
           )}
 
           {/* ── CTA (pinned to the bottom of the screen on phones once a PDF is chosen) ── */}
-          <div className={canOpenEditor ? "sticky bottom-0 -mx-4 px-4 pt-2 pb-safe bg-[#F5F9FF]/95 backdrop-blur sm:static sm:m-0 sm:p-0 sm:bg-transparent" : ""}>
+          <div className={canOpenEditor ? "sticky bottom-0 -mx-4 px-4 pt-2 pb-safe bg-[#F5F9FF]/95 backdrop-blur sm:static sm:m-0 sm:p-0 sm:bg-transparent" : "hidden sm:block"}>
           <button
             disabled={!canOpenEditor}
             onClick={openNew}
@@ -333,7 +341,10 @@ export default function Home() {
       </main>
 
       <footer className="py-5 text-center text-xs text-slate-400 border-t border-slate-200 bg-white">
-        Sign It · Built with Next.js, Rust/WebAssembly, pdf-lib &amp; pdf.js
+        Sign It · Built with Next.js, Rust/WebAssembly, pdf-lib &amp; pdf.js ·{" "}
+        <a href={REPO_URL} target="_blank" rel="noreferrer" className="inline-block py-2 font-semibold text-blue-700 hover:underline">
+          Source code
+        </a>
       </footer>
       {passwordDialog}
     </div>

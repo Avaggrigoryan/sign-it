@@ -30,11 +30,28 @@ body {
 }
 
 /* Placement handles: small for a mouse, finger-sized on touch screens. The
-   negative margin keeps a bigger handle centred on the same corner. */
+   negative margin pushes a bigger handle outside the corner, so small items
+   stay visible and can still be dragged. */
 .resize-handle { width: 10px; height: 10px; }
 @media (pointer: coarse) {
-  .resize-handle { width: 22px; height: 22px; margin: -6px; border-radius: 9999px; }
+  .resize-handle { width: 22px; height: 22px; margin: -14px; border-radius: 9999px; }
   .delete-handle { width: 30px; height: 30px; font-size: 18px; }
+  /* Nothing hovers on a touch screen, so hidden handles would be invisible
+     buttons: a tap beside an unselected item could delete it. */
+  .resize-handle.opacity-0, .delete-handle.opacity-0 { display: none; }
+}
+/* On phones the panel for the selected item has a Delete button. */
+@media (pointer: coarse) and (max-width: 767px) {
+  .delete-handle { display: none; }
+}
+
+/* Controls that are compact for a mouse but finger-sized on touch screens.
+   Text inputs also need 16px text, or iOS zooms the page when they're tapped. */
+@media (pointer: coarse) {
+  .tap { min-width: 40px; min-height: 40px; }
+  .tap-corner { width: 30px; height: 30px; font-size: 18px; }
+  .tap-swatch { width: 34px; height: 34px; }
+  input.tap, select.tap { font-size: 16px; }
 }
 
 /* Wording for mouse vs touch ("Click or drop" vs "Choose a file"). */

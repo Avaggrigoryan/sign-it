@@ -127,7 +127,7 @@ export default function SignatureModal({ mode = "signature", sessionSignatures, 
       >
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-bold text-slate-800">{mode === "initials" ? "Add initials" : "Add a signature"}</h2>
-          <button onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-slate-700 text-lg leading-none">×</button>
+          <button onClick={onClose} aria-label="Close" className="tap -my-2 -mr-2 px-2 text-slate-400 hover:text-slate-700 text-lg leading-none">×</button>
         </div>
 
         <div role="tablist" className="grid grid-cols-4 gap-1 rounded-lg bg-slate-100 p-1">
@@ -138,7 +138,7 @@ export default function SignatureModal({ mode = "signature", sessionSignatures, 
               aria-selected={activeTab === t.id}
               onClick={() => setTab(t.id)}
               className={[
-                "rounded-md py-2 sm:py-1.5 text-xs font-bold transition-colors",
+                "tap rounded-md py-2 sm:py-1.5 text-xs font-bold transition-colors",
                 activeTab === t.id ? "bg-white text-blue-700 shadow-sm" : "text-slate-500 hover:text-slate-700",
               ].join(" ")}
             >
@@ -170,7 +170,7 @@ export default function SignatureModal({ mode = "signature", sessionSignatures, 
                       {!s.libraryId && (
                         <button
                           onClick={() => onSaveToLibrary(s.index)}
-                          className="absolute bottom-1 right-1 rounded-md bg-white/90 border border-slate-200 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 hover:text-blue-700"
+                          className="absolute bottom-1 right-1 tap rounded-md bg-white/90 border border-slate-200 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 hover:text-blue-700"
                         >
                           Save
                         </button>
@@ -199,7 +199,7 @@ export default function SignatureModal({ mode = "signature", sessionSignatures, 
                         onClick={() => removeFromLibrary(s.id)}
                         aria-label={`Forget ${s.name}`}
                         title="Remove from this device"
-                        className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-rose-500 text-white text-xs leading-none flex items-center justify-center shadow"
+                        className="absolute -top-2 -right-2 tap-corner w-5 h-5 rounded-full bg-rose-500 text-white text-xs leading-none flex items-center justify-center shadow"
                       >
                         ×
                       </button>
@@ -212,7 +212,7 @@ export default function SignatureModal({ mode = "signature", sessionSignatures, 
         )}
 
         {activeTab === "draw" && (
-          <DrawPad ink={ink} hint={`Draw your ${noun} with your mouse or finger`} onDone={blob => onChoose({ type: "new", blob, name: `Drawn ${noun}`, remember })} />
+          <DrawPad ink={ink} hint={`Draw your ${noun} here`} onDone={blob => onChoose({ type: "new", blob, name: `Drawn ${noun}`, remember })} />
         )}
         {activeTab === "type" && (
           <TypePad ink={ink} mode={mode} onDone={(blob, name) => onChoose({ type: "new", blob, name, remember })} />
@@ -233,7 +233,7 @@ export default function SignatureModal({ mode = "signature", sessionSignatures, 
                     aria-label={c.label}
                     title={c.label}
                     className={[
-                      "w-6 h-6 rounded-full border-2",
+                      "tap-swatch w-6 h-6 rounded-full border-2",
                       ink === c.value ? "border-blue-500 ring-2 ring-blue-200" : "border-white shadow-[0_0_0_1px_rgba(148,163,184,0.8)]",
                     ].join(" ")}
                     style={{ backgroundColor: c.value }}
@@ -241,7 +241,7 @@ export default function SignatureModal({ mode = "signature", sessionSignatures, 
                 ))}
               </div>
             ) : <span />}
-            <label className="flex items-center gap-2 text-xs font-medium text-slate-600 select-none">
+            <label className="tap flex items-center gap-2 text-xs font-medium text-slate-600 select-none">
               <input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)} className="accent-blue-600" />
               Remember on this device
             </label>
@@ -344,14 +344,14 @@ function DrawPad({ ink, hint, onDone }: { ink: string; hint: string; onDone: (bl
           <button
             onClick={() => { strokes.current.pop(); setStrokeCount(strokes.current.length); redraw(); }}
             disabled={strokeCount === 0}
-            className="rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-40 px-3 py-2 sm:py-1.5 text-xs font-semibold text-slate-600"
+            className="tap rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-40 px-3 py-2 sm:py-1.5 text-xs font-semibold text-slate-600"
           >
             Undo stroke
           </button>
           <button
             onClick={() => { strokes.current = []; setStrokeCount(0); redraw(); }}
             disabled={strokeCount === 0}
-            className="rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-40 px-3 py-2 sm:py-1.5 text-xs font-semibold text-slate-600"
+            className="tap rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-40 px-3 py-2 sm:py-1.5 text-xs font-semibold text-slate-600"
           >
             Clear
           </button>
@@ -359,7 +359,7 @@ function DrawPad({ ink, hint, onDone }: { ink: string; hint: string; onDone: (bl
         <button
           onClick={done}
           disabled={strokeCount === 0}
-          className="rounded-lg bg-blue-700 hover:bg-blue-600 disabled:bg-slate-200 disabled:text-slate-400 px-4 py-2.5 sm:py-2 text-xs font-bold text-white"
+          className="tap rounded-lg bg-blue-700 hover:bg-blue-600 disabled:bg-slate-200 disabled:text-slate-400 px-4 py-2.5 sm:py-2 text-xs font-bold text-white"
         >
           Use signature
         </button>
@@ -436,7 +436,7 @@ function TypePad({ ink, mode, onDone }: { ink: string; mode: SignatureMode; onDo
         <button
           onClick={done}
           disabled={!typed}
-          className="rounded-lg bg-blue-700 hover:bg-blue-600 disabled:bg-slate-200 disabled:text-slate-400 px-4 py-2.5 sm:py-2 text-xs font-bold text-white"
+          className="tap rounded-lg bg-blue-700 hover:bg-blue-600 disabled:bg-slate-200 disabled:text-slate-400 px-4 py-2.5 sm:py-2 text-xs font-bold text-white"
         >
           Use signature
         </button>
@@ -494,7 +494,7 @@ function UploadPad({ onDone }: { onDone: (blob: Blob, name: string) => void }) {
           }}
         />
       </label>
-      <label className="flex items-center gap-2 text-xs font-medium text-slate-600 select-none">
+      <label className="tap flex items-center gap-2 text-xs font-medium text-slate-600 select-none">
         <input type="checkbox" checked={removeWhite} onChange={e => setRemoveWhite(e.target.checked)} className="accent-blue-600" />
         Make the white paper background transparent (for photos and scans)
       </label>
@@ -503,7 +503,7 @@ function UploadPad({ onDone }: { onDone: (blob: Blob, name: string) => void }) {
         <button
           onClick={done}
           disabled={!file || Boolean(error)}
-          className="rounded-lg bg-blue-700 hover:bg-blue-600 disabled:bg-slate-200 disabled:text-slate-400 px-4 py-2.5 sm:py-2 text-xs font-bold text-white"
+          className="tap rounded-lg bg-blue-700 hover:bg-blue-600 disabled:bg-slate-200 disabled:text-slate-400 px-4 py-2.5 sm:py-2 text-xs font-bold text-white"
         >
           Use signature
         </button>

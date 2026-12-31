@@ -3,6 +3,9 @@
 Sign and fill in PDFs in the browser. Everything, including building the
 final PDF, happens on your device: files are never uploaded anywhere.
 
+**Use it now: https://avaggrigoryan.github.io/sign-it/** — on a computer or a
+phone, with nothing to install and no account.
+
 Free and open source under the [MIT license](LICENSE).
 
 ## Features

@@ -97,17 +97,17 @@ function PasswordDialog({ fileName, wrong, onSubmit, onCancel }: {
           <button
             type="button"
             onClick={() => { setShow(v => !v); inputRef.current?.focus(); }}
-            className="rounded-lg bg-slate-100 hover:bg-slate-200 px-2.5 py-2 text-xs font-semibold text-slate-600"
+            className="tap rounded-lg bg-slate-100 hover:bg-slate-200 px-2.5 py-2 text-xs font-semibold text-slate-600"
           >
             {show ? "Hide" : "Show"}
           </button>
         </div>
         {wrong && <p className="text-xs font-medium text-rose-600">That password didn&apos;t work. Please try again.</p>}
         <div className="flex justify-end gap-2 pt-1">
-          <button type="button" onClick={onCancel} className="rounded-lg px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100">
+          <button type="button" onClick={onCancel} className="tap rounded-lg px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100">
             Cancel
           </button>
-          <button type="submit" disabled={!password} className="rounded-lg bg-blue-700 hover:bg-blue-600 disabled:bg-slate-200 disabled:text-slate-400 px-4 py-2 text-xs font-bold text-white">
+          <button type="submit" disabled={!password} className="tap rounded-lg bg-blue-700 hover:bg-blue-600 disabled:bg-slate-200 disabled:text-slate-400 px-4 py-2 text-xs font-bold text-white">
             Open
           </button>
         </div>
