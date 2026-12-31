@@ -114,7 +114,7 @@ export default function UploadZone({
       onClick={() => !isFilled && inputRef.current?.click()}
       className={[
         "relative flex flex-col items-center justify-center rounded-2xl border-2 border-dashed",
-        "transition-all duration-200 select-none min-h-[210px] p-8 gap-4",
+        "transition-all duration-200 select-none min-h-[150px] sm:min-h-[210px] p-5 sm:p-8 gap-4",
         isFilled
           ? "border-transparent bg-blue-50 cursor-default"
           : dragging
@@ -158,7 +158,7 @@ export default function UploadZone({
           )}
           <button
             onClick={(e) => { e.stopPropagation(); onClear(); }}
-            className="mt-0.5 text-xs text-slate-400 hover:text-rose-500 transition-colors underline underline-offset-2"
+            className="tap px-3 text-xs text-slate-500 hover:text-rose-500 transition-colors underline underline-offset-2"
           >
             {multiple ? "Clear all" : "Remove file"}
           </button>
@@ -166,14 +166,14 @@ export default function UploadZone({
       ) : (
         /* ── Empty state ── */
         <div className="flex flex-col items-center gap-3 text-center pointer-events-none">
-          <div className="p-4 rounded-2xl bg-blue-50 border border-blue-100 text-blue-600">
+          <div className="hidden sm:block p-4 rounded-2xl bg-blue-50 border border-blue-100 text-blue-600">
             {icon}
           </div>
           <div className="flex flex-col gap-1">
             <p className="font-semibold text-slate-700 text-sm">{label}</p>
             <p className="text-xs text-slate-400">{subLabel}</p>
           </div>
-          <span className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-600 border border-blue-200 shadow-sm">
+          <span className="flex items-center gap-1.5 px-5 py-3 sm:px-3.5 sm:py-1.5 rounded-xl sm:rounded-lg text-sm sm:text-xs font-semibold bg-blue-700 text-white sm:bg-blue-50 sm:text-blue-600 sm:border sm:border-blue-200 shadow-sm">
             <UploadIcon />
             <span className="only-mouse">Click or drop here</span>
             <span className="only-touch">Choose a file</span>

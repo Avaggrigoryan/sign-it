@@ -33,3 +33,4 @@ export const ImageIcon = () => (
 );
 export const HighlightIcon = () => <Svg><path d="m9 11-6 6v3h9l3-3" /><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" /></Svg>;
 export const ShapeIcon = () => <Svg><rect x="3" y="3" width="9" height="9" rx="1" /><circle cx="16.5" cy="16.5" r="4.5" /></Svg>;
+export const UndoIcon = () => <Svg size={16}><polyline points="9 14 4 9 9 4" /><path d="M20 20v-7a4 4 0 0 0-4-4H4" /></Svg>;

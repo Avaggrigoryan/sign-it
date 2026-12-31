@@ -16,7 +16,8 @@ import SignatureModal, { type SignatureChoice, type SignatureMode } from "@/comp
 import CopyToPagesDialog from "@/components/CopyToPagesDialog";
 import {
   CalendarIcon, ChevronLeftIcon, ChevronRightIcon, CopyIcon, DownloadIcon, FileIcon, FormIcon,
-  HighlightIcon, ImageIcon, InitialsIcon, ScanIcon, ShapeIcon, SignatureIcon, TextIcon, TrashIcon, WhiteoutIcon,
+  HighlightIcon, ImageIcon, InitialsIcon, ScanIcon, ShapeIcon, SignatureIcon, TextIcon, TrashIcon, UndoIcon,
+  WhiteoutIcon,
 } from "@/components/icons";
 import {
   MAX_TEXT_LENGTH,
@@ -189,12 +190,12 @@ function describe(p: Placement, asset: (i: number) => EditorSignature | undefine
 }
 
 const toolBtn =
-  "flex items-center justify-center gap-1.5 w-full py-2.5 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 disabled:bg-slate-100 disabled:border-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-xs font-bold text-blue-700 transition-colors";
+  "tap flex items-center justify-center gap-1.5 w-full py-2.5 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 disabled:bg-slate-100 disabled:border-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-xs font-bold text-blue-700 transition-colors";
 const smallBtn =
-  "flex items-center justify-center gap-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 px-2 py-1.5 text-xs font-semibold text-slate-600 transition-colors disabled:opacity-40";
+  "tap flex items-center justify-center gap-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 px-2 py-1.5 text-xs font-semibold text-slate-600 transition-colors disabled:opacity-40";
 const toggleBtn = (on: boolean) =>
   [
-    "h-7 min-w-7 px-2 rounded-md border text-xs font-bold transition-colors",
+    "tap h-7 min-w-7 px-2 rounded-md border text-xs font-bold transition-colors",
     on ? "bg-blue-600 border-blue-600 text-white" : "bg-white border-slate-200 text-slate-600 hover:border-slate-300",
   ].join(" ");
 
@@ -1053,7 +1054,7 @@ export default function PdfEditor({ init, onBack }: Props) {
     const next = pages.filter((_, i) => i !== page - 1);
     applyPages(next);
     if (currentPage > page || currentPage === totalPages) setCurrentPage(c => Math.max(1, c - 1));
-    setNotice(`Page ${page} deleted. Press Ctrl+Z to undo.`);
+    setNotice(`Page ${page} deleted. ${isPhone ? "Tap the undo arrow" : "Press Ctrl+Z"} to bring it back.`);
   }
 
   function movePage(page: number, delta: -1 | 1) {
@@ -1348,7 +1349,7 @@ export default function PdfEditor({ init, onBack }: Props) {
                     type="date"
                     value={selectedText.date.iso}
                     onChange={e => { if (e.target.value) updateSelectedDate({ iso: e.target.value }); }}
-                    className="w-[10rem] rounded-md border border-slate-200 bg-white px-2 py-1 text-xs font-semibold text-slate-700 focus:border-blue-400 focus:outline-none focus:ring-1 focus:ring-blue-300"
+                    className="tap w-[10rem] rounded-md border border-slate-200 bg-white px-2 py-1 text-xs font-semibold text-slate-700 focus:border-blue-400 focus:outline-none focus:ring-1 focus:ring-blue-300"
                   />
                 </div>
                 <div className="flex items-center justify-between gap-2">
@@ -1357,7 +1358,7 @@ export default function PdfEditor({ init, onBack }: Props) {
                     id="date-format"
                     value={selectedText.date.format}
                     onChange={e => updateSelectedDate({ format: e.target.value as DateFormat })}
-                    className="w-[10rem] rounded-md border border-slate-200 bg-white px-1.5 py-1 text-xs font-semibold text-slate-700 focus:border-blue-400 focus:outline-none focus:ring-1 focus:ring-blue-300"
+                    className="tap w-[10rem] rounded-md border border-slate-200 bg-white px-1.5 py-1 text-xs font-semibold text-slate-700 focus:border-blue-400 focus:outline-none focus:ring-1 focus:ring-blue-300"
                   >
                     {DATE_FORMATS.map(f => (
                       <option key={f.value} value={f.value}>
@@ -1408,7 +1409,7 @@ export default function PdfEditor({ init, onBack }: Props) {
                     <button
                       onClick={() => setSelectedFontSizePt(Math.round(fontSizePt(selectedText)) - 1)}
                       aria-label="Decrease font size"
-                      className="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold transition-colors"
+                      className="tap w-7 h-7 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold transition-colors"
                     >
                       −
                     </button>
@@ -1421,12 +1422,12 @@ export default function PdfEditor({ init, onBack }: Props) {
                       onChange={e => setFontSizeInput(e.target.value.replace(/[^\d.]/g, ""))}
                       onBlur={commitFontSizeInput}
                       onKeyDown={e => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }}
-                      className="w-12 text-center rounded-md border border-slate-200 bg-white py-1 text-xs font-semibold text-slate-700 tabular-nums focus:border-blue-400 focus:outline-none focus:ring-1 focus:ring-blue-300"
+                      className="tap w-12 text-center rounded-md border border-slate-200 bg-white py-1 text-xs font-semibold text-slate-700 tabular-nums focus:border-blue-400 focus:outline-none focus:ring-1 focus:ring-blue-300"
                     />
                     <button
                       onClick={() => setSelectedFontSizePt(Math.round(fontSizePt(selectedText)) + 1)}
                       aria-label="Increase font size"
-                      className="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold transition-colors"
+                      className="tap w-7 h-7 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold transition-colors"
                     >
                       +
                     </button>
@@ -1443,7 +1444,7 @@ export default function PdfEditor({ init, onBack }: Props) {
                         aria-label={c.label}
                         title={c.label}
                         className={[
-                          "w-6 h-6 rounded-full border-2 transition-all",
+                          "tap-swatch w-6 h-6 rounded-full border-2 transition-all",
                           selectedText.color.toLowerCase() === c.value
                             ? "border-blue-500 ring-2 ring-blue-200"
                             : "border-white shadow-[0_0_0_1px_rgba(148,163,184,0.8)] hover:scale-110",
@@ -1539,7 +1540,7 @@ export default function PdfEditor({ init, onBack }: Props) {
                         aria-label={c.label}
                         title={c.label}
                         className={[
-                          "w-6 h-6 rounded-full border-2 transition-all",
+                          "tap-swatch w-6 h-6 rounded-full border-2 transition-all",
                           selectedShape.color.toLowerCase() === c.value
                             ? "border-blue-500 ring-2 ring-blue-200"
                             : "border-white shadow-[0_0_0_1px_rgba(148,163,184,0.8)] hover:scale-110",
@@ -1552,7 +1553,7 @@ export default function PdfEditor({ init, onBack }: Props) {
                 <p className="text-[11px] leading-relaxed text-slate-400 font-medium">
                   {selectedShape.shape === "highlight"
                     ? "Drag a corner to cover the text you want to highlight."
-                    : "Drag to move it, or a corner to resize it. Hold Alt while dragging to turn off snapping."}
+                    : `Drag to move it, or a corner to resize it.${isPhone ? "" : " Hold Alt while dragging to turn off snapping."}`}
                 </p>
               </>
             )}
@@ -1643,8 +1644,9 @@ export default function PdfEditor({ init, onBack }: Props) {
                 <span
                   role="button"
                   aria-label="Remove"
-                  onPointerDown={e => { e.stopPropagation(); deletePlacement(p.id); }}
-                  className="ml-2 shrink-0 text-slate-400 hover:text-rose-500 transition-colors leading-none text-base"
+                  // Not on pointer down: starting to scroll here would delete the item.
+                  onClick={e => { e.stopPropagation(); deletePlacement(p.id); }}
+                  className="tap -my-2 pointer-coarse:-mr-2 inline-flex items-center justify-center ml-2 shrink-0 text-slate-400 hover:text-rose-500 transition-colors leading-none text-base"
                 >
                   ×
                 </span>
@@ -1679,7 +1681,7 @@ export default function PdfEditor({ init, onBack }: Props) {
               />
             </button>
             <ScanIcon />
-            <span className="text-xs text-slate-600 font-medium cursor-pointer" onClick={() => setSimulateScan(s => !s)}>
+            <span className="tap flex items-center text-xs text-slate-600 font-medium cursor-pointer" onClick={() => setSimulateScan(s => !s)}>
               Simulate scan effect
             </span>
           </div>
@@ -1725,6 +1727,24 @@ export default function PdfEditor({ init, onBack }: Props) {
     </>
   );
 
+  // Phones open pages fitted to the screen, so "Fit" only matters after a pinch.
+  const zoomedOnPhone = isPhone && pageSize.width > 0
+    && Math.abs(pageSize.width + 2 * PHONE_PAGE_PADDING - window.innerWidth) > 2;
+
+  const pageNumberInput = (
+    <input
+      type="text"
+      inputMode="numeric"
+      aria-label="Page number"
+      value={pageInput !== "" ? pageInput : currentPage}
+      onFocus={e => { setPageInput(String(currentPage)); e.target.select(); }}
+      onChange={e => setPageInput(e.target.value.replace(/\D/g, ""))}
+      onBlur={commitPageInput}
+      onKeyDown={e => { if (e.key === "Enter") { commitPageInput(); (e.target as HTMLInputElement).blur(); } }}
+      className="tap w-9 text-center rounded-md border border-slate-200 bg-white py-0.5 text-xs font-semibold text-slate-700 focus:border-blue-400 focus:outline-none focus:ring-1 focus:ring-blue-300"
+    />
+  );
+
   // ── Render ───────────────────────────────────────────────────────────
 
   return (
@@ -1738,7 +1758,7 @@ export default function PdfEditor({ init, onBack }: Props) {
           <button
             onClick={onBack}
             aria-label="Back"
-            className="flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors shrink-0 px-2 py-1.5 rounded-lg hover:bg-slate-100"
+            className="tap flex items-center justify-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors shrink-0 px-2 py-1.5 rounded-lg hover:bg-slate-100"
           >
             <ChevronLeftIcon />
             <span className="hidden sm:inline">Back</span>
@@ -1751,54 +1771,76 @@ export default function PdfEditor({ init, onBack }: Props) {
             <span className="text-sm font-medium text-slate-700 truncate">{sources[0]?.name}</span>
           </div>
 
-          <button
+          {!isPhone && <button
             onClick={() => setShowPages(v => !v)}
             aria-pressed={showPages}
-            className={`lg:hidden h-7 px-2 rounded-lg text-xs font-semibold shrink-0 ${showPages ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`}
+            className={`tap lg:hidden h-7 px-2 rounded-lg text-xs font-semibold shrink-0 ${showPages ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`}
           >
             Pages
+          </button>}
+
+          <button onClick={undo} disabled={history.length === 0} aria-label="Undo" title="Undo (Ctrl+Z)"
+            className="tap w-7 h-7 flex items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 active:bg-slate-100 disabled:opacity-30 shrink-0">
+            <UndoIcon />
           </button>
 
           {/* Zoom */}
           <div className="flex items-center gap-1 shrink-0" role="group" aria-label="Zoom">
             <button onClick={() => zoomBy(-1)} disabled={zoom <= MIN_ZOOM} aria-label="Zoom out"
-              className="hidden sm:flex w-7 h-7 items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-slate-600 font-bold">−</button>
+              className="tap hidden sm:flex w-7 h-7 items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-slate-600 font-bold">−</button>
             <button onClick={() => setZoom(1)} title="Actual size"
               className="hidden sm:block w-12 text-center text-xs font-semibold text-slate-600 tabular-nums hover:text-blue-700">{Math.round(zoom * 100)}%</button>
             <button onClick={() => zoomBy(1)} disabled={zoom >= MAX_ZOOM} aria-label="Zoom in"
-              className="hidden sm:flex w-7 h-7 items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-slate-600 font-bold">+</button>
-            <button onClick={fitWidth} title="Fit page width (pinch to zoom on touch screens)" className="h-7 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-600">Fit</button>
+              className="tap hidden sm:flex w-7 h-7 items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-slate-600 font-bold">+</button>
+            {(!isPhone || zoomedOnPhone) && <button onClick={fitWidth} title="Fit page width (pinch to zoom on touch screens)" className="tap h-7 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-600">Fit</button>}
           </div>
 
-          {totalPages > 1 && (
+          {/* Phones: one control for the page number and the pages strip, where
+              there's room to type a page number. */}
+          {isPhone && (
+            <div className="flex items-center gap-1 shrink-0">
+              {totalPages > 1 && (
+                <button disabled={currentPage <= 1} onClick={() => goToPage(currentPage - 1)} aria-label="Previous page"
+                  className="w-10 h-10 flex items-center justify-center rounded-lg text-slate-600 active:bg-slate-100 disabled:opacity-30">
+                  <ChevronLeftIcon />
+                </button>
+              )}
+              <button
+                onClick={() => setShowPages(v => !v)}
+                aria-expanded={showPages}
+                aria-label={`Pages: ${currentPage} of ${totalPages}`}
+                className={`h-10 px-3 rounded-lg text-xs font-semibold tabular-nums whitespace-nowrap ${showPages ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-600"}`}
+              >
+                {totalPages > 1 ? `${currentPage} / ${totalPages}` : "Pages"}
+              </button>
+              {totalPages > 1 && (
+                <button disabled={currentPage >= totalPages} onClick={() => goToPage(currentPage + 1)} aria-label="Next page"
+                  className="w-10 h-10 flex items-center justify-center rounded-lg text-slate-600 active:bg-slate-100 disabled:opacity-30">
+                  <ChevronRightIcon />
+                </button>
+              )}
+            </div>
+          )}
+
+          {!isPhone && totalPages > 1 && (
             <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
               <button
                 disabled={currentPage <= 1}
                 onClick={() => goToPage(currentPage - 1)}
                 aria-label="Previous page"
-                className="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-30 transition-colors text-slate-600"
+                className="tap w-7 h-7 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-30 transition-colors text-slate-600"
               >
                 <ChevronLeftIcon />
               </button>
               <div className="flex items-center gap-1 text-xs text-slate-500 font-medium tabular-nums">
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  aria-label="Page number"
-                  value={pageInput !== "" ? pageInput : currentPage}
-                  onFocus={e => { setPageInput(String(currentPage)); e.target.select(); }}
-                  onChange={e => setPageInput(e.target.value.replace(/\D/g, ""))}
-                  onBlur={commitPageInput}
-                  onKeyDown={e => { if (e.key === "Enter") { commitPageInput(); (e.target as HTMLInputElement).blur(); } }}
-                  className="w-9 text-center rounded-md border border-slate-200 bg-white py-0.5 text-xs font-semibold text-slate-700 focus:border-blue-400 focus:outline-none focus:ring-1 focus:ring-blue-300"
-                />
+                {pageNumberInput}
                 <span>/ {totalPages}</span>
               </div>
               <button
                 disabled={currentPage >= totalPages}
                 onClick={() => goToPage(currentPage + 1)}
                 aria-label="Next page"
-                className="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-30 transition-colors text-slate-600"
+                className="tap w-7 h-7 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-30 transition-colors text-slate-600"
               >
                 <ChevronRightIcon />
               </button>
@@ -1821,6 +1863,7 @@ export default function PdfEditor({ init, onBack }: Props) {
               onMove={movePage}
               onAddPdf={addPdf}
               paused={isRendering}
+              pageJump={isPhone && totalPages > 1 ? <>{pageNumberInput}<span>of {totalPages}</span></> : undefined}
               className={showPages ? "flex" : "hidden lg:flex"}
             />
           )}
@@ -1937,12 +1980,17 @@ export default function PdfEditor({ init, onBack }: Props) {
           {(placingStamp || selected || sheet) && (
             <div className="max-h-[46dvh] overflow-y-auto overscroll-contain">
               <div className="sticky top-0 z-10 flex items-center justify-between px-4 pt-2.5 pb-1.5 bg-white">
-                <span className="text-xs font-bold text-slate-700">
+                <span className="min-w-0 truncate pr-2 text-xs font-bold text-slate-700">
                   {placingStamp ? "Tick boxes" : selected ? describe(selected, assetAt) : sheet === "tools" ? "More tools" : "Document"}
                 </span>
+                {selected && !placingStamp && (
+                  <button onClick={() => deletePlacement(selected.id)} className="ml-auto mr-2 h-10 px-4 rounded-full bg-rose-50 text-xs font-bold text-rose-600">
+                    Delete
+                  </button>
+                )}
                 <button
                   onClick={() => { if (placingStamp) setPlacingStamp(null); else if (selected) setSelectedId(null); else setSheet(null); }}
-                  className="h-8 px-3 rounded-full bg-slate-100 text-xs font-bold text-slate-600"
+                  className="shrink-0 h-10 px-4 rounded-full bg-slate-100 text-xs font-bold text-slate-600"
                 >
                   {placingStamp ? "Done" : "Close"}
                 </button>
@@ -2028,7 +2076,7 @@ export default function PdfEditor({ init, onBack }: Props) {
                 disabled={!ready}
                 aria-pressed={t.active}
                 className={[
-                  "flex flex-col items-center justify-center gap-0.5 h-12 rounded-xl text-[10px] font-bold transition-colors disabled:opacity-40",
+                  "flex flex-col items-center justify-center gap-0.5 h-12 rounded-xl text-[11px] font-bold transition-colors disabled:opacity-40",
                   t.active ? "bg-blue-600 text-white" : "text-slate-600 active:bg-slate-100",
                 ].join(" ")}
               >
@@ -2039,7 +2087,7 @@ export default function PdfEditor({ init, onBack }: Props) {
             <button
               onClick={() => { setSelectedId(null); setPlacingStamp(null); setSheet(v => (v === "more" ? null : "more")); }}
               aria-expanded={sheet === "more" && !selected}
-              className="relative flex flex-col items-center justify-center gap-0.5 h-12 rounded-xl bg-blue-700 text-white text-[10px] font-bold"
+              className="relative flex flex-col items-center justify-center gap-0.5 h-12 rounded-xl bg-blue-700 text-white text-[11px] font-bold"
             >
               <DownloadIcon />
               Export

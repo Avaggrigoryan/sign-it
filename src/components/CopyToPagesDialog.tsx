@@ -43,11 +43,11 @@ export default function CopyToPagesDialog({ totalPages, currentPage, itemLabel, 
       >
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-bold text-slate-800">Copy {itemLabel} to…</h2>
-          <button onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-slate-700 text-lg leading-none">×</button>
+          <button onClick={onClose} aria-label="Close" className="tap -my-2 -mr-2 px-2 text-slate-400 hover:text-slate-700 text-lg leading-none">×</button>
         </div>
         <div className="flex flex-col gap-2">
           {OPTIONS.map(o => (
-            <label key={o.value} className="flex items-center gap-2 py-1 sm:py-0 text-sm text-slate-700 select-none">
+            <label key={o.value} className="flex items-center gap-2 py-2 sm:py-0 text-sm text-slate-700 select-none">
               <input
                 type="radio"
                 name="copy-pages"
@@ -81,13 +81,13 @@ export default function CopyToPagesDialog({ totalPages, currentPage, itemLabel, 
               : targets ? "No other pages selected." : ""}
         </p>
         <div className="flex justify-end gap-2">
-          <button onClick={onClose} className="rounded-lg bg-slate-100 hover:bg-slate-200 px-4 py-2 text-xs font-semibold text-slate-600">
+          <button onClick={onClose} className="tap rounded-lg bg-slate-100 hover:bg-slate-200 px-4 py-2 text-xs font-semibold text-slate-600">
             Cancel
           </button>
           <button
             disabled={!targets || targets.length === 0}
             onClick={() => targets && onCopy(targets)}
-            className="rounded-lg bg-blue-700 hover:bg-blue-600 disabled:bg-slate-200 disabled:text-slate-400 px-4 py-2 text-xs font-bold text-white"
+            className="tap rounded-lg bg-blue-700 hover:bg-blue-600 disabled:bg-slate-200 disabled:text-slate-400 px-4 py-2 text-xs font-bold text-white"
           >
             Copy
           </button>
