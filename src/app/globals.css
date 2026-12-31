@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F5F9FF;
+  --foreground: #0F172A;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Fira Code", Menlo, monospace;
+
+  --brand:       #0057D9;
+  --brand-dark:  #004AAD;
+  --brand-light: #2563EB;
+  --brand-accent:#00AEEF;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground:  var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --color-brand:        var(--brand);
+  --color-brand-dark:   var(--brand-dark);
+  --color-brand-light:  var(--brand-light);
+  --color-brand-accent: var(--brand-accent);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Placement handles: small for a mouse, finger-sized on touch screens. The
+   negative margin keeps a bigger handle centred on the same corner. */
+.resize-handle { width: 10px; height: 10px; }
+@media (pointer: coarse) {
+  .resize-handle { width: 22px; height: 22px; margin: -6px; border-radius: 9999px; }
+  .delete-handle { width: 30px; height: 30px; font-size: 18px; }
+}
+
+/* Wording for mouse vs touch ("Click or drop" vs "Choose a file"). */
+.only-touch { display: none; }
+@media (pointer: coarse) {
+  .only-touch { display: inline; }
+  .only-mouse { display: none; }
+}
+
+/* Bottom sheets and toolbars clear the iPhone home indicator. */
+.pb-safe { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #F1F5F9; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+@keyframes progress {
+  0%   { transform: translateX(-110%); }
+  50%  { transform: translateX(80%); }
+  100% { transform: translateX(230%); }
+}

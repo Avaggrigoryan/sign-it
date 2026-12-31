@@ -1,0 +1,17 @@
+[package]
+name = "sign-pdf"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Opens password-protected PDFs for Sign It by decrypting them on the device, compiled to WebAssembly."
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+lopdf = { version = "0.48", default-features = false }
+
+# Named directly only to supply its randomness source on WebAssembly.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = "0.4"

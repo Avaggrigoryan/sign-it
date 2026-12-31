@@ -1,0 +1,10 @@
+[package]
+name = "sign-pixels"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Pixel kernels for Sign It (scan look, background removal, ink bounds), compiled to WebAssembly."
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]

@@ -1,0 +1,5 @@
+[target.wasm32-unknown-unknown]
+# getrandom gets its bytes from the page's crypto.getRandomValues through a
+# plain import (see rust/sign-pdf/src/lib.rs), instead of wasm-bindgen glue.
+# SIMD lets the pixel loops process several pixels per instruction.
+rustflags = ["--cfg", 'getrandom_backend="custom"', "-C", "target-feature=+simd128"]
